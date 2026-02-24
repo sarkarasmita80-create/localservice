@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Local Services - Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+
+.header{
+    background:#1f2d3d;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+#loginPage{
+    text-align:center;
+    margin-top:80px;
+}
+
+input{
+    padding:10px;
+    width:220px;
+    margin:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#219150;
+}
+
+.services{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.service-box{
+    background:white;
+    padding:15px;
+    width:120px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+    cursor:pointer;
+}
+
+.service-box img{
+    width:50px;
+}
+
+.service-box:hover{
+    transform:scale(1.05);
+    transition:0.3s;
+}
+
+.results{
+    width:90%;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+    box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+}
+
+.call-btn{
+    display:inline-block;
+    margin-top:10px;
+    background:#2980b9;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+    text-decoration:none;
+    margin-right:5px;
+}
+
+.whatsapp-btn{
+    background:#25D366;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>Local Services - Finder</h1>
+<p>Trusted Local Services Near You</p>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<h2>Login with Phone</h2>
+<input type="text" id="phone" placeholder="Enter Phone Number">
+<br>
+<button onclick="sendOTP()">Send OTP</button>
+
+<div id="otpSection" style="display:none;">
+<br>
+<input type="text" id="otp" placeholder="Enter OTP">
+<br>
+<button onclick="verifyOTP()">Verify OTP</button>
+</div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" style="display:none;">
+
+<div class="services">
+
+<div class="service-box" onclick="showService('plumber')">
+<img src="https://cdn-icons-png.flaticon.com/512/565/565547.png">
+<p>Plumber</p>
+</div>
+
+<div class="service-box" onclick="showService('electrician')">
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+<p>Electrician</p>
+</div>
+
+<div class="service-box" onclick="showService('carpenter')">
+<img src="https://cdn-icons-png.flaticon.com/512/3048/3048399.png">
+<p>Carpenter</p>
+</div>
+
+<div class="service-box" onclick="showService('housekeeping')">
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+<p>Housekeeping</p>
+</div>
+
+<div class="service-box" onclick="showService('babysitter')">
+<img src="https://cdn-icons-png.flaticon.com/512/3048/3048122.png">
+<p>Babysitter</p>
+</div>
+
+<div class="service-box" onclick="showService('caregiver')">
+<img src="https://cdn-icons-png.flaticon.com/512/2966/2966488.png">
+<p>Caregiver</p>
+</div>
+
+</div>
+
+<div class="results" id="result"></div>
+
+</div>
+
+<script>
+
+var generatedOTP = "";
+
+/* OTP */
+function sendOTP(){
+    var phone = document.getElementById("phone").value;
+
+    if(phone.length < 10){
+        alert("Enter valid phone number");
+        return;
+    }
+
+    generatedOTP = Math.floor(1000 + Math.random() * 9000);
+    alert("Demo OTP: " + generatedOTP);
+    document.getElementById("otpSection").style.display = "block";
+}
+
+function verifyOTP(){
+    var enteredOTP = document.getElementById("otp").value;
+
+    if(enteredOTP == generatedOTP){
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    }else{
+        alert("Wrong OTP");
+    }
+}
+
+/* SERVICE DATA + DISPLAY */
+function showService(type){
+
+var services = [
+
+/* PLUMBERS */
+{type:"plumber", name:"Rahul Das", location:"Baruipur", experience:"5 years", phone:"9876543210"},
+{type:"plumber", name:"Sanjay Mondal", location:"Garia", experience:"8 years", phone:"9123456789"},
+{type:"plumber", name:"Bappa Sarkar", location:"Sonarpur", experience:"6 years", phone:"9000000001"},
+{type:"plumber", name:"Arijit Halder", location:"Narendrapur", experience:"4 years", phone:"9000000002"},
+{type:"plumber", name:"Subho Naskar", location:"Rajpur", experience:"7 years", phone:"9000000003"},
+{type:"plumber", name:"Tanmay Ghosh", location:"Kamalgazi", experience:"9 years", phone:"9000000004"},
+
+/* ELECTRICIANS */
+{type:"electrician", name:"Amit Chakraborty", location:"Garia", experience:"6 years", phone:"9988776655"},
+{type:"electrician", name:"Rakesh Pramanik", location:"Baruipur", experience:"9 years", phone:"9888888888"},
+{type:"electrician", name:"Suman Saha", location:"Sonarpur", experience:"7 years", phone:"9777777777"},
+
+/* CARPENTERS */
+{type:"carpenter", name:"Raju Biswas", location:"Baruipur", experience:"10 years", phone:"9090909090"},
+{type:"carpenter", name:"Manoj Adhikari", location:"Garia", experience:"6 years", phone:"9222222222"},
+
+/* HOUSEKEEPING */
+{type:"housekeeping", name:"Mina Bibi", location:"Baruipur", experience:"6 years", phone:"9000000020"},
+{type:"housekeeping", name:"Rita Paul", location:"Garia", experience:"4 years", phone:"9000000021"},
+
+/* BABYSITTER */
+{type:"babysitter", name:"Pooja Khatun", location:"Baruipur", experience:"3 years", phone:"9000000030"},
+{type:"babysitter", name:"Mitali Das", location:"Garia", experience:"6 years", phone:"9000000031"},
+
+/* CAREGIVER */
+{type:"caregiver", name:"Seema Pal", location:"Rajpur", experience:"5 years", phone:"9000000040"},
+{type:"caregiver", name:"Anup Maity", location:"Narendrapur", experience:"9 years", phone:"9000000041"}
+
+];
+
+var result = document.getElementById("result");
+result.innerHTML = "";
+
+for(var i=0;i<services.length;i++){
+
+if(services[i].type == type){
+
+result.innerHTML += 
+"<div class='card'>" +
+"<h3>"+services[i].name+"</h3>" +
+"<p><b>Location:</b> "+services[i].location+"</p>" +
+"<p><b>Experience:</b> "+services[i].experience+"</p>" +
+"<a class='call-btn' href='tel:"+services[i].phone+"'>Call</a>" +
+"<a class='call-btn whatsapp-btn' href='https://wa.me/91"+services[i].phone+"' target='_blank'>WhatsApp</a>" +
+"</div>";
+}
+}
+
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
